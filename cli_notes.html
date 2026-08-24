@@ -1,1 +1,360 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>BONA-CLI Notes</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f5f7fa;
+            color: #1f2937;
+        }
+
+        .container {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* Sidebar */
+        .sidebar {
+            width: 260px;
+            background: #111827;
+            color: white;
+            padding: 25px 20px;
+            position: fixed;
+            height: 100vh;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+            margin-bottom: 30px;
+        }
+
+        .logo span {
+            color: #60a5fa;
+        }
+
+        .sidebar h3 {
+            font-size: 13px;
+            color: #9ca3af;
+            margin: 20px 0 10px;
+            text-transform: uppercase;
+        }
+
+        .sidebar a {
+            display: block;
+            color: #d1d5db;
+            text-decoration: none;
+            padding: 10px;
+            border-radius: 6px;
+            margin-bottom: 5px;
+        }
+
+        .sidebar a:hover {
+            background: #1f2937;
+            color: white;
+        }
+
+        /* Main */
+        .main {
+            margin-left: 260px;
+            padding: 50px;
+            width: calc(100% - 260px);
+            max-width: 1100px;
+        }
+
+        .hero h1 {
+            font-size: 42px;
+            margin-bottom: 10px;
+        }
+
+        .hero p {
+            color: #6b7280;
+            font-size: 18px;
+            margin-bottom: 35px;
+        }
+
+        .section {
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            margin-bottom: 25px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+
+        .section h2 {
+            margin-bottom: 15px;
+        }
+
+        .section p {
+            line-height: 1.7;
+            color: #4b5563;
+        }
+
+        /* Code */
+        pre {
+            background: #111827;
+            color: #e5e7eb;
+            padding: 20px;
+            border-radius: 8px;
+            overflow-x: auto;
+            margin-top: 15px;
+        }
+
+        code {
+            font-family: Consolas, monospace;
+        }
+
+        /* Commands */
+        .command {
+            background: #f3f4f6;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 10px 0;
+        }
+
+        .command code {
+            color: #2563eb;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .sidebar {
+                width: 100%;
+                height: auto;
+                position: relative;
+            }
+
+            .container {
+                display: block;
+            }
+
+            .main {
+                margin-left: 0;
+                width: 100%;
+                padding: 25px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+
+        <div class="logo">
+            BONA<span>-CLI</span>
+        </div>
+
+        <h3>Getting Started</h3>
+        <a href="#intro">Introduction</a>
+        <a href="#install">Installation</a>
+        <a href="#quickstart">Quick Start</a>
+
+        <h3>Commands</h3>
+        <a href="#create">Create Project</a>
+        <a href="#component">Components</a>
+        <a href="#run">Run Project</a>
+        <a href="#build">Build</a>
+
+        <h3>Development</h3>
+        <a href="#config">Configuration</a>
+        <a href="#structure">Project Structure</a>
+
+    </aside>
+
+
+    <!-- Main Content -->
+    <main class="main">
+
+        <section class="hero">
+            <h1>BONA-CLI Notes</h1>
+            <p>
+                Developer notes and documentation for the BONA CLI.
+            </p>
+        </section>
+
+
+        <!-- Introduction -->
+        <section class="section" id="intro">
+
+            <h2>Introduction</h2>
+
+            <p>
+                BONA-CLI is a command-line tool designed to simplify
+                frontend project creation, component generation,
+                configuration and development workflows.
+            </p>
+
+        </section>
+
+
+        <!-- Installation -->
+        <section class="section" id="install">
+
+            <h2>Installation</h2>
+
+            <p>
+                Install BONA-CLI globally using npm:
+            </p>
+
+            <pre><code>npm install -g bona-cli</code></pre>
+
+        </section>
+
+
+        <!-- Quick Start -->
+        <section class="section" id="quickstart">
+
+            <h2>Quick Start</h2>
+
+            <p>
+                Create a new project using the following command:
+            </p>
+
+            <pre><code>bona create my-app</code></pre>
+
+            <p style="margin-top: 15px;">
+                Move into the project directory:
+            </p>
+
+            <pre><code>cd my-app</code></pre>
+
+            <p style="margin-top: 15px;">
+                Start the development server:
+            </p>
+
+            <pre><code>bona dev</code></pre>
+
+        </section>
+
+
+        <!-- Commands -->
+        <section class="section" id="create">
+
+            <h2>Create Project</h2>
+
+            <div class="command">
+                <code>bona create &lt;project-name&gt;</code>
+            </div>
+
+            <p>
+                Creates a new BONA project with the required
+                configuration and folder structure.
+            </p>
+
+        </section>
+
+
+        <section class="section" id="component">
+
+            <h2>Generate Components</h2>
+
+            <div class="command">
+                <code>bona generate component Button</code>
+            </div>
+
+            <p>
+                Generates a reusable frontend component.
+            </p>
+
+            <pre><code>
+src/
+├── components/
+│   └── Button/
+│       ├── Button.jsx
+│       └── Button.css
+            </code></pre>
+
+        </section>
+
+
+        <section class="section" id="run">
+
+            <h2>Run Project</h2>
+
+            <div class="command">
+                <code>bona dev</code>
+            </div>
+
+            <p>
+                Starts the development environment.
+            </p>
+
+        </section>
+
+
+        <section class="section" id="build">
+
+            <h2>Build Project</h2>
+
+            <div class="command">
+                <code>bona build</code>
+            </div>
+
+            <p>
+                Creates a production-ready build of the project.
+            </p>
+
+        </section>
+
+
+        <!-- Configuration -->
+        <section class="section" id="config">
+
+            <h2>Configuration</h2>
+
+            <p>
+                BONA projects can contain a configuration file
+                where project-level settings can be defined.
+            </p>
+
+            <pre><code>
+bona.config.js
+            </code></pre>
+
+        </section>
+
+
+        <!-- Structure -->
+        <section class="section" id="structure">
+
+            <h2>Project Structure</h2>
+
+            <pre><code>
+my-app/
+│
+├── src/
+│   ├── components/
+│   ├── pages/
+│   ├── assets/
+│   └── main.jsx
+│
+├── public/
+├── package.json
+├── bona.config.js
+└── README.md
+            </code></pre>
+
+        </section>
+
+    </main>
+
+</div>
+
+</body>
+</html>
